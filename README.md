@@ -118,7 +118,8 @@ La dernière version publiée de Mailcow est lue séparément sur GitHub (`mailc
 
 Au moment de valider, l'intégration teste la connexion et la clé. Les erreurs possibles sont expliquées en clair : URL invalide, connexion impossible, clé API invalide ou droits insuffisants, certificat TLS non vérifiable.
 
-![Appareil Mailcow](https://github.com/user-attachments/assets/5ea7db31-d4be-4402-912a-54bde5f5df3f)
+<img width="408" height="448" alt="image" src="https://github.com/user-attachments/assets/4fe637fd-fb7c-46c2-8e9c-3361cdc0ecdb" />
+
 
 > 💡 **Modifier les réglages plus tard**
 > - **Pause nocturne et intervalle** : Paramètres > Appareils et services > Mailcow > **Configurer**. L'intégration se recharge automatiquement.
