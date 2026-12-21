@@ -87,9 +87,10 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
     async def _async_validate(
         self, base_url: str, api_key: str, verify_ssl: bool
     ) -> str | None:
-        """Try the credentials. Return an error key, or None if everything is fine."""
+        """Validate Mailcow credentials and return an error key if necessary."""
         session = async_get_clientsession(self.hass, verify_ssl=verify_ssl)
         api = MailcowAPI({CONF_BASE_URL: base_url, CONF_API_KEY: api_key}, session)
+
         try:
             version = await api.get_status_version()
         except MailcowAuthenticationError:
@@ -100,15 +101,16 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
             return "cannot_connect"
         except MailcowAPIError:
             return "cannot_connect"
-        except Exception:  # noqa: BLE001
+        except (ValueError, TypeError, KeyError, RuntimeError):
             _LOGGER.exception("Unexpected error during Mailcow validation")
             return "unknown"
+
         return None if version else "cannot_connect"
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Handle the initial step."""
+        """Handle the initial configuration step."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
@@ -119,10 +121,12 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 await self.async_set_unique_id(base_url.lower())
                 self._abort_if_unique_id_configured()
+
                 verify_ssl = user_input[CONF_VERIFY_SSL]
                 error = await self._async_validate(
                     base_url, user_input[CONF_API_KEY], verify_ssl
                 )
+
                 if error is None:
                     return self.async_create_entry(
                         title="Mailcow",
@@ -136,10 +140,13 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
                                 CONF_DISABLE_CHECK_AT_NIGHT, False
                             ),
                             CONF_SCAN_INTERVAL: int(
-                                user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+                                user_input.get(
+                                    CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
+                                )
                             ),
                         },
                     )
+
                 errors["base"] = error
 
         return self.async_show_form(
@@ -151,9 +158,9 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_reauth(
-        self, entry_data: Mapping[str, Any]
+        self, _entry_data: Mapping[str, Any]
     ) -> ConfigFlowResult:
-        """Start reauthentication (invalid or revoked API key)."""
+        """Start reauthentication when the API key is invalid or revoked."""
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(
