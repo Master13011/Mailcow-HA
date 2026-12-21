@@ -118,7 +118,7 @@ The latest released version of Mailcow is fetched separately from GitHub (`mailc
 
 When you submit the form, the integration tests the connection and the API key. Possible errors are explained in plain language: invalid URL, connection failure, invalid API key or insufficient permissions, and unverifiable TLS certificate.
 
-![Mailcow device](https://github.com/user-attachments/assets/5ea7db31-d4be-4402-912a-54bde5f5df3f)
+<img width="408" height="448" alt="image" src="https://github.com/user-attachments/assets/bcb4b8b6-cdb6-49c3-8ce9-4866c8b20b44" />
 
 > 💡 **Changing settings later**
 > - **Night-time pause and interval**: Settings > Devices & services > Mailcow > **Configure**. The integration reloads automatically.
