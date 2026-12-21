@@ -20,6 +20,10 @@ from .coordinator import MailcowConfigEntry, MailcowCoordinator
 from .entity import MailcowEntity
 from .util import containers_attributes, containers_state, vmail_percent
 
+# Pylint cannot fully infer Home Assistant's dynamically generated
+# SensorEntityDescription constructor.
+# pylint: disable=unexpected-keyword-arg
+
 PARALLEL_UPDATES = 0
 
 
