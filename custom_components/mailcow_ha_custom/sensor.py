@@ -81,10 +81,11 @@ async def async_setup_entry(
 ) -> None:
     """Set up the Mailcow sensors."""
     coordinator = entry.runtime_data
-    async_add_entities(
-        MailcowSensor(coordinator, description) for description in SENSOR_TYPES
-    )
 
+    async_add_entities(
+        MailcowSensor(coordinator, description)
+        for description in SENSOR_TYPES
+    )
 
 class MailcowSensor(MailcowEntity, SensorEntity):
     """A Mailcow sensor."""
@@ -96,15 +97,18 @@ class MailcowSensor(MailcowEntity, SensorEntity):
         coordinator: MailcowCoordinator,
         description: MailcowSensorEntityDescription,
     ) -> None:
+        """Initialize a Mailcow sensor."""
         super().__init__(coordinator, description.key)
         self.entity_description = description
 
     @property
     def native_value(self) -> StateType:
+        """Return the current sensor value."""
         return self.entity_description.value_fn(self.coordinator.data or {})
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return additional sensor attributes."""
         if self.entity_description.attrs_fn is None:
             return None
         return self.entity_description.attrs_fn(self.coordinator.data or {})
