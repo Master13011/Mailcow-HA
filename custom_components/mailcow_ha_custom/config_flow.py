@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 import logging
-from typing import Any
-
+from typing import Any, Self, override
 import voluptuous as vol
 
 from homeassistant.config_entries import (
@@ -83,6 +82,14 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Mailcow."""
 
     VERSION = 2
+    
+    @override
+    def is_matching(self, other_flow: Self) -> bool:
+        """Return whether another configuration flow matches this one."""
+        return (
+            self.unique_id is not None
+            and self.unique_id == other_flow.unique_id
+        )
 
     async def _async_validate(
         self, base_url: str, api_key: str, verify_ssl: bool
@@ -101,7 +108,7 @@ class MailcowConfigFlow(ConfigFlow, domain=DOMAIN):
             return "cannot_connect"
         except MailcowAPIError:
             return "cannot_connect"
-        except (ValueError, TypeError, KeyError, RuntimeError):
+        except Exception:  # pylint: disable=broad-exception-caught
             _LOGGER.exception("Unexpected error during Mailcow validation")
             return "unknown"
 
