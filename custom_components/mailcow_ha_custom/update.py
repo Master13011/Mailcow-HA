@@ -15,7 +15,7 @@ PARALLEL_UPDATES = 0
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,
+    _hass: HomeAssistant,
     entry: MailcowConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
@@ -50,3 +50,18 @@ class MailcowUpdateEntity(MailcowEntity, UpdateEntity):
     def version_is_newer(self, latest_version: str, installed_version: str) -> bool:
         """Compare Mailcow date-based versions (e.g. 2025-03a)."""
         return is_newer(latest_version, installed_version)
+
+    def install(
+        self,
+        version: str | None,
+        backup: bool,
+        **kwargs: object,
+    ) -> None:
+        """Prevent installation from Home Assistant."""
+        raise HomeAssistantError(
+            "Mailcow updates must be performed outside Home Assistant."
+        )
+    
+    def release_notes(self) -> str | None:
+        """Return no release notes because they are not fetched by this integration."""
+        return None
