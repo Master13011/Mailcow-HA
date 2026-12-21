@@ -78,15 +78,14 @@ class MailcowAPI:
                     data = await response.json(content_type=None)
                 except (ValueError, ClientError) as err:
                     raise MailcowAPIError("Invalid JSON response") from err
-        except MailcowAPIError:
-            # Our own errors must not be swallowed by the handlers below.
-            raise
         except TimeoutError as err:
             raise MailcowConnectionError("Connection timed out") from err
         except ClientSSLError as err:
             raise MailcowSSLError("TLS certificate verification failed") from err
         except ClientError as err:
-            raise MailcowConnectionError("Failed to connect to Mailcow API") from err
+            raise MailcowConnectionError(
+                "Failed to connect to Mailcow API"
+            ) from err
 
         # Some Mailcow versions answer HTTP 200 with an error payload.
         if isinstance(data, dict) and data.get("type") == "error":
@@ -97,21 +96,26 @@ class MailcowAPI:
         return data
 
     async def get_mailbox_count(self) -> int | None:
+        """Return the total number of mailboxes configured in Mailcow."""
         data = await self._get("mailbox/all")
         return len(data) if isinstance(data, list) else None
 
     async def get_domain_count(self) -> int | None:
+        """Return the total number of domains configured in Mailcow."""
         data = await self._get("domain/all")
         return len(data) if isinstance(data, list) else None
 
     async def get_status_version(self) -> str | None:
+        """Return the installed Mailcow version."""
         data = await self._get("status/version")
         return data.get("version") if isinstance(data, dict) else None
 
     async def get_status_vmail(self) -> dict[str, Any]:
+        """Return the virtual mail storage status from Mailcow."""
         result = await self._get("status/vmail")
         return result if isinstance(result, dict) else {}
 
     async def get_status_containers(self) -> list[Any] | dict[Any, Any]:
+        """Return the status information for Mailcow containers."""
         result = await self._get("status/containers")
         return result if isinstance(result, (list, dict)) else []
