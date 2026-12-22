@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant.config_entries import ConfigFlowResult, OptionsFlowWithReload
 from homeassistant.helpers.selector import (
     NumberSelector,
@@ -13,7 +12,11 @@ from homeassistant.helpers.selector import (
     NumberSelectorMode,
 )
 
-from .const import CONF_DISABLE_CHECK_AT_NIGHT, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
+from .const import (
+    CONF_DISABLE_CHECK_AT_NIGHT,
+    CONF_SCAN_INTERVAL,
+    DEFAULT_SCAN_INTERVAL,
+)
 
 OPTIONS_SCHEMA = vol.Schema(
     {
@@ -37,6 +40,16 @@ class MailcowOptionsFlowHandler(OptionsFlowWithReload):
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
+        """Handle the options flow.
+
+        Parameters
+        ----------
+        user_input : dict[str | Any] | None, optional, default None
+
+        Returns
+        -------
+        ConfigFlowResult
+        """
         if user_input is not None:
             return self.async_create_entry(
                 data={

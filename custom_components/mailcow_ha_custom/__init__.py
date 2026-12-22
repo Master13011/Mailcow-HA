@@ -24,7 +24,24 @@ _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MailcowConfigEntry) -> bool:
-    """Set up Mailcow from a config entry."""
+    """Set up Mailcow from a config entry.
+
+    Parameters
+    ----------
+    hass : HomeAssistant
+    entry : MailcowConfigEntry
+
+    Returns
+    -------
+    bool
+
+    Raises
+    ------
+    ConfigEntryAuthFailed
+        If not api_key
+    ConfigEntryError
+        Re-Raised from MailcowInvalidURLError
+    """
     api_key = entry.data.get(CONF_API_KEY)
     if not api_key:
         raise ConfigEntryAuthFailed("Missing API key")
@@ -48,7 +65,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: MailcowConfigEntry) -> b
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: MailcowConfigEntry) -> bool:
-    """Unload a config entry."""
+    """Unload a config entry.
+
+    Parameters
+    ----------
+    hass : HomeAssistant
+    entry : MailcowConfigEntry
+
+    Returns
+    -------
+    bool
+    """
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
@@ -59,6 +86,15 @@ async def async_migrate_entry(hass: HomeAssistant, entry: MailcowConfigEntry) ->
     - the API key moves back to `data` (needed for reauthentication);
     - `verify_ssl` is added (defaults to True, as before);
     - the base URL is normalized and used as the entry unique ID.
+
+    Parameters
+    ----------
+    hass : HomeAssistant
+    entry : MailcowConfigEntry
+
+    Returns
+    -------
+    bool
     """
     if entry.version > 2:
         return False

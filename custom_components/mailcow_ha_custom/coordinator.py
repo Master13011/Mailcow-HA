@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import timedelta
 import logging
 import time
+from datetime import timedelta
 from typing import Any
 
 from aiohttp import ClientError, ClientSession, ClientTimeout
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
@@ -46,9 +45,25 @@ class MailcowCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         api: MailcowAPI,
         github_session: ClientSession,
     ) -> None:
+        """Initialize the Mailcow data coordinator.
+
+        Parameters
+        ----------
+        hass : HomeAssistant
+        config_entry : MailcowConfigEntry
+        api : MailcowAPI
+        github_session : ClientSession
+
+        Returns
+        -------
+        None
+        """
         try:
             scan_interval = max(
-                1, int(config_entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL))
+                1,
+                int(
+                    config_entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+                ),
             )
         except (TypeError, ValueError):
             # An invalid stored value must never become a 0-minute interval
@@ -70,7 +85,12 @@ class MailcowCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._next_latest_check = 0.0
 
     async def _fetch_latest_github_version(self) -> str | None:
-        """Return the latest Mailcow version published on GitHub, or None."""
+        """Return the latest Mailcow version published on GitHub, or None.
+
+        Returns
+        -------
+        str | None
+        """
         timeout = ClientTimeout(total=10)
         headers = {"Accept": "application/vnd.github+json"}
         try:
@@ -92,7 +112,12 @@ class MailcowCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return None
 
     async def _async_get_latest_version(self) -> str | None:
-        """Return the cached latest version, refreshing it when needed."""
+        """Return the cached latest version, refreshing it when needed.
+
+        Returns
+        -------
+        str | None
+        """
         now = time.monotonic()
         if now >= self._next_latest_check:
             version = await self._fetch_latest_github_version()
@@ -106,6 +131,19 @@ class MailcowCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self) -> dict[str, Any]:
         # Only skip when we already have data: the very first refresh always runs.
+        """Fetch and return current Mailcow data.
+
+        Returns
+        -------
+        dict[str | Any]
+
+        Raises
+        ------
+        ConfigEntryAuthFailed
+            If isinstance(result, MailcowAuthenticationError)
+        UpdateFailed
+            If isinstance(result, BaseException)
+        """
         if (
             self.disable_check_at_night
             and self.data is not None

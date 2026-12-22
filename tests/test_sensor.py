@@ -28,7 +28,9 @@ def _sensor(key: str, data) -> MailcowSensor:
 
 
 def _state(hass: HomeAssistant, entry, key: str):
-    entity_id = er.async_get(hass).async_get_entity_id("sensor", DOMAIN, unique_id(entry, key))
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "sensor", DOMAIN, unique_id(entry, key)
+    )
     assert entity_id is not None, f"no sensor registered for {key}"
     state = hass.states.get(entity_id)
     assert state is not None
@@ -119,10 +121,17 @@ def test_vmail_attributes_without_data(data) -> None:
 
 
 def test_containers_attributes_from_a_dict_and_a_list() -> None:
-    assert _sensor("containers_status", {"containers_status": CONTAINERS}).extra_state_attributes == CONTAINERS
+    assert (
+        _sensor(
+            "containers_status", {"containers_status": CONTAINERS}
+        ).extra_state_attributes
+        == CONTAINERS
+    )
 
     as_list = [{"container": "nginx-mailcow", "state": "running"}]
-    attributes = _sensor("containers_status", {"containers_status": as_list}).extra_state_attributes
+    attributes = _sensor(
+        "containers_status", {"containers_status": as_list}
+    ).extra_state_attributes
     assert attributes == {"nginx-mailcow": as_list[0]}
 
 
@@ -200,6 +209,12 @@ async def test_unique_ids_keep_the_historical_format(
     await setup_entry(hass, entry)
 
     registry = er.async_get(hass)
-    for key in ("version", "mailbox_count", "domain_count", "vmail_status", "containers_status"):
+    for key in (
+        "version",
+        "mailbox_count",
+        "domain_count",
+        "vmail_status",
+        "containers_status",
+    ):
         expected = f"mailcow_{key}_httpsmailexamplecom_{entry.entry_id}"
         assert registry.async_get_entity_id("sensor", DOMAIN, expected) is not None

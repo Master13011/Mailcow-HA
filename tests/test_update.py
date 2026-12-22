@@ -23,7 +23,9 @@ def _entity(data) -> MailcowUpdateEntity:
 
 
 def _state(hass: HomeAssistant, entry):
-    entity_id = er.async_get(hass).async_get_entity_id("update", DOMAIN, unique_id(entry, "update"))
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "update", DOMAIN, unique_id(entry, "update")
+    )
     assert entity_id is not None
     state = hass.states.get(entity_id)
     assert state is not None

@@ -35,12 +35,16 @@ def test_translations_have_the_same_keys_as_strings(language):
     assert _keys(STRINGS) == _keys(translation)
 
 
-@pytest.mark.parametrize("error", ["cannot_connect", "invalid_auth", "invalid_url", "ssl_error", "unknown"])
+@pytest.mark.parametrize(
+    "error", ["cannot_connect", "invalid_auth", "invalid_url", "ssl_error", "unknown"]
+)
 def test_config_flow_errors_are_translated(error):
     assert error in STRINGS["config"]["error"]
 
 
-@pytest.mark.parametrize("reason", ["already_configured", "reauth_successful", "reconfigure_successful"])
+@pytest.mark.parametrize(
+    "reason", ["already_configured", "reauth_successful", "reconfigure_successful"]
+)
 def test_abort_reasons_are_translated(reason):
     assert reason in STRINGS["config"]["abort"]
 

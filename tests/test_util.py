@@ -31,7 +31,12 @@ def test_is_newer():
 
 
 def test_latest_from_tags_ignores_non_versions():
-    tags = [{"name": "2025-03"}, {"name": "2025-03a"}, {"name": "nightly"}, {"name": "1.0"}]
+    tags = [
+        {"name": "2025-03"},
+        {"name": "2025-03a"},
+        {"name": "nightly"},
+        {"name": "1.0"},
+    ]
     assert latest_from_tags(tags) == "2025-03a"
     assert latest_from_tags([]) is None
     assert latest_from_tags("nope") is None
@@ -62,7 +67,9 @@ def test_containers_state():
 
 
 def test_containers_attributes():
-    assert containers_attributes({"a": {"state": "running"}}) == {"a": {"state": "running"}}
+    assert containers_attributes({"a": {"state": "running"}}) == {
+        "a": {"state": "running"}
+    }
     assert containers_attributes([{"container": "a"}]) == {"a": {"container": "a"}}
     assert containers_attributes(None) == {}
 
@@ -138,7 +145,10 @@ def test_vmail_percent_unusable_inputs(status):
 
 
 def test_containers_state_edge_cases():
-    assert containers_state([{"state": "running"}, {"state": "exited"}]) == "Issues Detected"
+    assert (
+        containers_state([{"state": "running"}, {"state": "exited"}])
+        == "Issues Detected"
+    )
     assert containers_state([{"container": "a"}]) == "Issues Detected"  # no state key
     assert containers_state([]) == "No Data"
     assert containers_state([{"state": "running"}, "oops"]) == "N/A"

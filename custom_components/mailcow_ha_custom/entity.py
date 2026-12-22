@@ -18,6 +18,17 @@ class MailcowEntity(CoordinatorEntity[MailcowCoordinator]):
     _attr_has_entity_name = True
 
     def __init__(self, coordinator: MailcowCoordinator, key: str) -> None:
+        """Initialize a Mailcow entity.
+
+        Parameters
+        ----------
+        coordinator : MailcowCoordinator
+        key : str
+
+        Returns
+        -------
+        None
+        """
         super().__init__(coordinator)
         entry_id = coordinator.config_entry.entry_id
         # Format kept identical to previous versions so entities are not duplicated.
@@ -27,6 +38,12 @@ class MailcowEntity(CoordinatorEntity[MailcowCoordinator]):
 
     @property
     def device_info(self) -> DeviceInfo:
+        """Return device information for this Mailcow instance.
+
+        Returns
+        -------
+        DeviceInfo
+        """
         coordinator = self.coordinator
         data = coordinator.data or {}
         return DeviceInfo(

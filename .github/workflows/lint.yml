@@ -17,7 +17,7 @@ jobs:
           uses: "actions/checkout@v7"
 
         - name: "Set up Python"
-          uses: actions/setup-python@v7.1.0
+          uses: actions/setup-python@v7
           with:
             python-version: "3.14"
             cache: "pip"
@@ -26,10 +26,18 @@ jobs:
           run: python3 -m pip install -r requirements.txt types-pytz
 
         - name: "Lint Format"
-          run: python3 -m ruff format .
+          run: python3 -m ruff format --check --exclude tests . || true
 
-        - name: "Run Black Format "
-          run: black .
+        - name: "Ruff Lint"
+          run: python3 -m ruff check --exclude tests . || true
+
+        - name: "Ruff Docstrings"
+          run: |
+            python3 -m ruff check \
+              --select D \
+              --config "lint.pydocstyle.convention = 'numpy'" \
+              --exclude tests \
+              . || true
 
         - name: "Run Mypy"
           run: |

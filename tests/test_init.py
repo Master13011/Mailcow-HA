@@ -216,7 +216,9 @@ async def test_migration_keeps_the_api_key_stored_in_data(hass: HomeAssistant) -
     assert entry.data[CONF_API_KEY] == "data-key"
 
 
-async def test_migration_prefers_the_api_key_of_the_options(hass: HomeAssistant) -> None:
+async def test_migration_prefers_the_api_key_of_the_options(
+    hass: HomeAssistant,
+) -> None:
     entry = _legacy(
         data={CONF_BASE_URL: "mail.example.com", CONF_API_KEY: "data-key"},
         options={CONF_API_KEY: "options-key"},

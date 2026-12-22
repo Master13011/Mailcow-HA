@@ -28,7 +28,9 @@ def _suggested(result, name):
 async def test_form_shows_the_current_options(
     hass: HomeAssistant, mailcow_api: MagicMock
 ) -> None:
-    entry = make_entry(options={CONF_DISABLE_CHECK_AT_NIGHT: True, CONF_SCAN_INTERVAL: 30})
+    entry = make_entry(
+        options={CONF_DISABLE_CHECK_AT_NIGHT: True, CONF_SCAN_INTERVAL: 30}
+    )
     await setup_entry(hass, entry)
 
     result = await hass.config_entries.options.async_init(entry.entry_id)
@@ -66,7 +68,9 @@ async def test_options_are_saved_and_reloaded(
 async def test_default_values_when_nothing_is_entered(
     hass: HomeAssistant, mailcow_api: MagicMock
 ) -> None:
-    entry = make_entry(options={CONF_DISABLE_CHECK_AT_NIGHT: True, CONF_SCAN_INTERVAL: 30})
+    entry = make_entry(
+        options={CONF_DISABLE_CHECK_AT_NIGHT: True, CONF_SCAN_INTERVAL: 30}
+    )
     await setup_entry(hass, entry)
 
     result = await hass.config_entries.options.async_init(entry.entry_id)

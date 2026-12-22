@@ -38,7 +38,9 @@ USER_INPUT = {
 @pytest.fixture(autouse=True)
 def no_real_setup():
     """Do not set the integration up after the flow creates the entry."""
-    with patch("custom_components.mailcow_ha_custom.async_setup_entry", return_value=True):
+    with patch(
+        "custom_components.mailcow_ha_custom.async_setup_entry", return_value=True
+    ):
         yield
 
 
@@ -56,7 +58,9 @@ def _suggested(result, name):
 
 
 async def _start_user_flow(hass: HomeAssistant, user_input=None, api=None):
-    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
     assert result["type"] is FlowResultType.FORM
     with patch(f"{CONFIG_FLOW}.MailcowAPI", return_value=api or _api()) as cls:
         result = await hass.config_entries.flow.async_configure(
@@ -78,7 +82,10 @@ async def test_user_flow_creates_the_entry(hass: HomeAssistant) -> None:
         CONF_API_KEY: "new-key",
         CONF_VERIFY_SSL: True,
     }
-    assert result["options"] == {CONF_DISABLE_CHECK_AT_NIGHT: False, CONF_SCAN_INTERVAL: 10}
+    assert result["options"] == {
+        CONF_DISABLE_CHECK_AT_NIGHT: False,
+        CONF_SCAN_INTERVAL: 10,
+    }
     assert result["result"].unique_id == "https://mail.example.com"
     # The credentials were tried against the normalized URL
     assert cls.call_args.args[0] == {
@@ -108,18 +115,25 @@ async def test_user_flow_keeps_the_chosen_options(hass: HomeAssistant) -> None:
     )
 
     assert result["data"][CONF_VERIFY_SSL] is False
-    assert result["options"] == {CONF_DISABLE_CHECK_AT_NIGHT: True, CONF_SCAN_INTERVAL: 15}
+    assert result["options"] == {
+        CONF_DISABLE_CHECK_AT_NIGHT: True,
+        CONF_SCAN_INTERVAL: 15,
+    }
     assert type(result["options"][CONF_SCAN_INTERVAL]) is int
 
 
-async def test_user_flow_uses_the_tls_choice_for_the_session(hass: HomeAssistant) -> None:
+async def test_user_flow_uses_the_tls_choice_for_the_session(
+    hass: HomeAssistant,
+) -> None:
     with patch(f"{CONFIG_FLOW}.async_get_clientsession") as get_session:
         await _start_user_flow(hass, {**USER_INPUT, CONF_VERIFY_SSL: False})
 
     assert get_session.call_args.kwargs == {"verify_ssl": False}
 
 
-@pytest.mark.parametrize("raw", ["", "   ", "ftp://mail.example.com", "https://mail.example.com:99999"])
+@pytest.mark.parametrize(
+    "raw", ["", "   ", "ftp://mail.example.com", "https://mail.example.com:99999"]
+)
 async def test_user_flow_invalid_url(hass: HomeAssistant, raw) -> None:
     result, cls = await _start_user_flow(hass, {**USER_INPUT, CONF_BASE_URL: raw})
 
@@ -174,7 +188,9 @@ async def test_user_flow_refuses_a_duplicate(hass: HomeAssistant) -> None:
     cls.assert_not_called()
 
 
-async def test_user_flow_duplicate_ignores_case_and_trailing_slash(hass: HomeAssistant) -> None:
+async def test_user_flow_duplicate_ignores_case_and_trailing_slash(
+    hass: HomeAssistant,
+) -> None:
     make_entry().add_to_hass(hass)
 
     result, _ = await _start_user_flow(
@@ -188,7 +204,9 @@ async def test_user_flow_duplicate_ignores_case_and_trailing_slash(hass: HomeAss
 async def test_user_flow_rejects_an_out_of_range_interval(hass: HomeAssistant) -> None:
     from homeassistant.data_entry_flow import InvalidData
 
-    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
     for value in (0, 1441):
         with pytest.raises(InvalidData):
             await hass.config_entries.flow.async_configure(

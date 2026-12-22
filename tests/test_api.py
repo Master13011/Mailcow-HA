@@ -78,7 +78,9 @@ async def test_http_errors_are_api_errors(status):
     api, _ = make_api(FakeResponse(status))
     with pytest.raises(MailcowAPIError) as err:
         await api.get_status_version()
-    assert not isinstance(err.value, (MailcowAuthenticationError, MailcowConnectionError))
+    assert not isinstance(
+        err.value, (MailcowAuthenticationError, MailcowConnectionError)
+    )
     assert str(status) in str(err.value)
 
 
@@ -89,7 +91,9 @@ async def test_invalid_json():
 
 
 async def test_error_payload_with_auth_message():
-    api, _ = make_api(FakeResponse(200, {"type": "error", "msg": "authentication failed"}))
+    api, _ = make_api(
+        FakeResponse(200, {"type": "error", "msg": "authentication failed"})
+    )
     with pytest.raises(MailcowAuthenticationError):
         await api.get_status_version()
 
@@ -146,7 +150,9 @@ def test_normalize_base_url(raw, expected):
     assert normalize_base_url(raw) == expected
 
 
-@pytest.mark.parametrize("raw", ["", "   ", "ftp://example.com", "https://", "https://a:99999"])
+@pytest.mark.parametrize(
+    "raw", ["", "   ", "ftp://example.com", "https://", "https://a:99999"]
+)
 def test_normalize_base_url_invalid(raw):
     with pytest.raises(MailcowInvalidURLError):
         normalize_base_url(raw)

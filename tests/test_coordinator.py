@@ -139,7 +139,9 @@ async def test_github_failure_does_not_break_the_update(hass: HomeAssistant) -> 
 # --- errors ----------------------------------------------------------------------
 
 
-async def test_authentication_error_asks_for_reauthentication(hass: HomeAssistant) -> None:
+async def test_authentication_error_asks_for_reauthentication(
+    hass: HomeAssistant,
+) -> None:
     api = make_api()
     api.get_status_version.side_effect = MailcowAuthenticationError("bad key")
     coordinator = _coordinator(hass, api=api)
@@ -160,7 +162,11 @@ async def test_authentication_error_wins_over_other_errors(hass: HomeAssistant) 
 
 @pytest.mark.parametrize(
     "error",
-    [MailcowAPIError("HTTP error 500"), MailcowConnectionError("down"), RuntimeError("boom")],
+    [
+        MailcowAPIError("HTTP error 500"),
+        MailcowConnectionError("down"),
+        RuntimeError("boom"),
+    ],
 )
 async def test_other_errors_fail_the_update(hass: HomeAssistant, error) -> None:
     api = make_api()
@@ -187,7 +193,9 @@ async def test_github_is_not_queried_when_mailcow_fails(hass: HomeAssistant) -> 
 
 
 def _at(hour: int):
-    return patch(f"{COORDINATOR}.dt_util.now", return_value=datetime(2026, 11, 10, hour, 30))
+    return patch(
+        f"{COORDINATOR}.dt_util.now", return_value=datetime(2026, 11, 10, hour, 30)
+    )
 
 
 @pytest.mark.parametrize("hour", [23, 0, 3, 4])
@@ -227,7 +235,9 @@ async def test_first_refresh_runs_even_at_night(hass: HomeAssistant) -> None:
     assert data["version"] == "2025-03a"
 
 
-async def test_update_runs_at_night_when_the_pause_is_disabled(hass: HomeAssistant) -> None:
+async def test_update_runs_at_night_when_the_pause_is_disabled(
+    hass: HomeAssistant,
+) -> None:
     api = make_api()
     coordinator = _coordinator(hass, {CONF_DISABLE_CHECK_AT_NIGHT: False}, api=api)
     coordinator.data = PREVIOUS
@@ -270,7 +280,9 @@ async def test_github_request_headers_and_timeout(hass: HomeAssistant) -> None:
         FakeResponse(200, ["2025-04"]),  # not a dict
     ],
 )
-async def test_tags_are_used_when_the_release_is_unusable(hass: HomeAssistant, release) -> None:
+async def test_tags_are_used_when_the_release_is_unusable(
+    hass: HomeAssistant, release
+) -> None:
     github = FakeGithubSession(
         {
             GITHUB_LATEST_RELEASE_URL: release,
@@ -280,12 +292,18 @@ async def test_tags_are_used_when_the_release_is_unusable(hass: HomeAssistant, r
     coordinator = _coordinator(hass, github=github)
 
     assert await coordinator._fetch_latest_github_version() == "2025-03a"
-    assert [url for url, _ in github.calls] == [GITHUB_LATEST_RELEASE_URL, GITHUB_TAGS_URL]
+    assert [url for url, _ in github.calls] == [
+        GITHUB_LATEST_RELEASE_URL,
+        GITHUB_TAGS_URL,
+    ]
 
 
 async def test_no_version_when_both_sources_fail(hass: HomeAssistant) -> None:
     github = FakeGithubSession(
-        {GITHUB_LATEST_RELEASE_URL: FakeResponse(500), GITHUB_TAGS_URL: FakeResponse(500)}
+        {
+            GITHUB_LATEST_RELEASE_URL: FakeResponse(500),
+            GITHUB_TAGS_URL: FakeResponse(500),
+        }
     )
     coordinator = _coordinator(hass, github=github)
 
@@ -299,9 +317,13 @@ async def test_no_version_when_tags_are_unusable(hass: HomeAssistant) -> None:
     assert await coordinator._fetch_latest_github_version() is None
 
 
-@pytest.mark.parametrize("error", [ClientError("boom"), TimeoutError(), ValueError("bad json")])
+@pytest.mark.parametrize(
+    "error", [ClientError("boom"), TimeoutError(), ValueError("bad json")]
+)
 async def test_github_errors_give_no_version(hass: HomeAssistant, error) -> None:
-    github = FakeGithubSession({GITHUB_LATEST_RELEASE_URL: error, GITHUB_TAGS_URL: error})
+    github = FakeGithubSession(
+        {GITHUB_LATEST_RELEASE_URL: error, GITHUB_TAGS_URL: error}
+    )
     coordinator = _coordinator(hass, github=github)
 
     assert await coordinator._fetch_latest_github_version() is None
@@ -341,7 +363,9 @@ async def test_latest_version_is_cached_for_six_hours(hass: HomeAssistant) -> No
         assert fetch.await_count == 2
 
 
-async def test_failed_lookup_is_retried_after_fifteen_minutes(hass: HomeAssistant) -> None:
+async def test_failed_lookup_is_retried_after_fifteen_minutes(
+    hass: HomeAssistant,
+) -> None:
     coordinator = _coordinator(hass)
     fetch = _with_fetch(coordinator, None, "2025-04")
 
@@ -358,7 +382,9 @@ async def test_failed_lookup_is_retried_after_fifteen_minutes(hass: HomeAssistan
         assert fetch.await_count == 2
 
 
-async def test_previous_version_is_kept_when_a_refresh_fails(hass: HomeAssistant) -> None:
+async def test_previous_version_is_kept_when_a_refresh_fails(
+    hass: HomeAssistant,
+) -> None:
     coordinator = _coordinator(hass)
     fetch = _with_fetch(coordinator, "2025-04", None, None)
 
@@ -371,10 +397,14 @@ async def test_previous_version_is_kept_when_a_refresh_fails(hass: HomeAssistant
         assert fetch.await_count == 2
 
         # The failure only postpones the next try by 15 minutes
-        clock.monotonic.return_value = 1000.0 + LATEST_VERSION_TTL + LATEST_VERSION_RETRY - 1
+        clock.monotonic.return_value = (
+            1000.0 + LATEST_VERSION_TTL + LATEST_VERSION_RETRY - 1
+        )
         await coordinator._async_get_latest_version()
         assert fetch.await_count == 2
 
-        clock.monotonic.return_value = 1000.0 + LATEST_VERSION_TTL + LATEST_VERSION_RETRY
+        clock.monotonic.return_value = (
+            1000.0 + LATEST_VERSION_TTL + LATEST_VERSION_RETRY
+        )
         await coordinator._async_get_latest_version()
         assert fetch.await_count == 3

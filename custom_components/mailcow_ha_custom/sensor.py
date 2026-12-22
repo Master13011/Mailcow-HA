@@ -83,13 +83,24 @@ async def async_setup_entry(
     entry: MailcowConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the Mailcow sensors."""
+    """Set up the Mailcow sensors.
+
+    Parameters
+    ----------
+    _hass : HomeAssistant
+    entry : MailcowConfigEntry
+    async_add_entities : AddConfigEntryEntitiesCallback
+
+    Returns
+    -------
+    None
+    """
     coordinator = entry.runtime_data
 
     async_add_entities(
-        MailcowSensor(coordinator, description)
-        for description in SENSOR_TYPES
+        MailcowSensor(coordinator, description) for description in SENSOR_TYPES
     )
+
 
 class MailcowSensor(MailcowEntity, SensorEntity):
     """A Mailcow sensor."""
@@ -101,18 +112,38 @@ class MailcowSensor(MailcowEntity, SensorEntity):
         coordinator: MailcowCoordinator,
         description: MailcowSensorEntityDescription,
     ) -> None:
-        """Initialize a Mailcow sensor."""
+        """Initialize a Mailcow sensor.
+
+        Parameters
+        ----------
+        coordinator : MailcowCoordinator
+        description : MailcowSensorEntityDescription
+
+        Returns
+        -------
+        None
+        """
         super().__init__(coordinator, description.key)
         self.entity_description = description
 
     @property
     def native_value(self) -> StateType:
-        """Return the current sensor value."""
+        """Return the current sensor value.
+
+        Returns
+        -------
+        StateType
+        """
         return self.entity_description.value_fn(self.coordinator.data or {})
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        """Return additional sensor attributes."""
+        """Return additional sensor attributes.
+
+        Returns
+        -------
+        dict[str | Any] | None
+        """
         if self.entity_description.attrs_fn is None:
             return None
         return self.entity_description.attrs_fn(self.coordinator.data or {})

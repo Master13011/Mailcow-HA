@@ -93,7 +93,9 @@ def unique_id(entry: MockConfigEntry, key: str) -> str:
 class FakeResponse:
     """Minimal stand-in for an aiohttp response (GitHub lookups)."""
 
-    def __init__(self, status: int = 200, payload: Any = None, error: Exception | None = None):
+    def __init__(
+        self, status: int = 200, payload: Any = None, error: Exception | None = None
+    ):
         self.status = status
         self._payload = payload
         self._error = error
@@ -101,7 +103,7 @@ class FakeResponse:
     async def __aenter__(self) -> FakeResponse:
         return self
 
-    async def __aexit__(self, *exc: Any) -> bool:
+    async def __aexit__(self, *exc: object) -> bool:
         return False
 
     async def json(self, **kwargs: Any) -> Any:
@@ -119,14 +121,16 @@ class _Context:
             raise self._item
         return self._item
 
-    async def __aexit__(self, *exc: Any) -> bool:
+    async def __aexit__(self, *exc: object) -> bool:
         return False
 
 
 class FakeGithubSession:
     """Fake session answering per URL (404 when a URL has no route)."""
 
-    def __init__(self, routes: dict[str, FakeResponse | Exception] | None = None) -> None:
+    def __init__(
+        self, routes: dict[str, FakeResponse | Exception] | None = None
+    ) -> None:
         self.routes = routes or {}
         self.calls: list[tuple[str, dict[str, Any]]] = []
 
