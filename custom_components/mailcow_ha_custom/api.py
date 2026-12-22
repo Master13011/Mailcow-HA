@@ -87,7 +87,7 @@ class MailcowAPI:
         return self._base_url
 
     async def _get(self, endpoint: str) -> Any:
-        """Generic GET request to the Mailcow API.
+        """Send a generic GET request to the Mailcow API.
 
         Parameters
         ----------
