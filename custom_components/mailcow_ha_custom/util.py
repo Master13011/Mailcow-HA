@@ -64,6 +64,20 @@ def is_newer(latest: str, installed: str) -> bool:
     return latest != installed
 
 
+def _version_key(name: str) -> tuple[int, int, str]:
+    """Return the sort key of an already validated version name.
+
+    Parameters
+    ----------
+    name : str
+
+    Returns
+    -------
+    tuple[int | int | str]
+    """
+    return parse_version(name) or (0, 0, "")
+
+
 def latest_from_tags(tags: Any) -> str | None:
     """Pick the most recent Mailcow version from a GitHub tags payload.
 
@@ -77,14 +91,14 @@ def latest_from_tags(tags: Any) -> str | None:
     """
     if not isinstance(tags, list):
         return None
-    versions = [
+    versions: list[str] = [
         tag["name"]
         for tag in tags
         if isinstance(tag, dict) and parse_version(tag.get("name")) is not None
     ]
     if not versions:
         return None
-    return max(versions, key=lambda name: parse_version(name))  # type: ignore[arg-type,return-value]
+    return max(versions, key=_version_key)
 
 
 def is_night_hour(hour: int) -> bool:
