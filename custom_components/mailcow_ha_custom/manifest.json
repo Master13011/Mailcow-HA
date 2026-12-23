@@ -17,5 +17,5 @@
     "custom_components.mailcow_ha_custom"
   ],
   "requirements": [],
-  "version": "2.0.3"
+  "version": "1.0.0"
 }
