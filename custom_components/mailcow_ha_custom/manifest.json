@@ -4,6 +4,7 @@
   "after_dependencies": [
     "http"
   ],
+  "categories": ["computers_network"],
   "codeowners": [
     "@Master13011"
   ],

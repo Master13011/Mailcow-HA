@@ -16,9 +16,6 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
-    NumberSelector,
-    NumberSelectorConfig,
-    NumberSelectorMode,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
@@ -42,7 +39,7 @@ from .exceptions import (
     MailcowInvalidURLError,
     MailcowSSLError,
 )
-from .options_flow import MailcowOptionsFlowHandler
+from .options_flow import OPTIONS_SCHEMA, MailcowOptionsFlowHandler
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -55,16 +52,7 @@ STEP_USER_SCHEMA = vol.Schema(
         ),
         vol.Required(CONF_API_KEY): _API_KEY_SELECTOR,
         vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): bool,
-        vol.Optional(CONF_DISABLE_CHECK_AT_NIGHT, default=False): bool,
-        vol.Optional(CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL): NumberSelector(
-            NumberSelectorConfig(
-                min=1,
-                max=1440,
-                step=1,
-                mode=NumberSelectorMode.BOX,
-                unit_of_measurement="min",
-            )
-        ),
+        **OPTIONS_SCHEMA.schema,
     }
 )
 
