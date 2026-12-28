@@ -320,7 +320,7 @@ Avant de créer un nouveau ticket de bug :
 
 ## Développement
 
-Compatible avec Home Assistant `2025.8+`. Les tests s'exécutent avec **pytest** et `pytest-homeassistant-custom-component`, sans aucun accès réseau (voir [`tests/README.md`](./tests/README.md)), sur Python 3.13 et 3.14 :
+Compatible avec Home Assistant `2026.11+`. Les tests s'exécutent avec **pytest** et `pytest-homeassistant`, sans aucun accès réseau (voir [`tests/README.md`](./tests/README.md)), sur Python 3.14 :
 
 ```bash
 pip install -r requirements.txt
