@@ -7,7 +7,7 @@ Ils sont placés dans le dossier `tests/` et s'exécutent avec **pytest**.
 
 - **Aucun accès réseau** : le client HTTP (`aiohttp`) est remplacé par de fausses sessions (`FakeSession` pour l'API Mailcow, `FakeGithubSession` pour GitHub) ou par une fausse API (`make_api`). Aucun serveur Mailcow ni GitHub réel n'est nécessaire.
 - Les fonctions utilitaires (`util.py`) et les exceptions sont testées comme des fonctions pures, sans Home Assistant.
-- Les autres modules (config flow, options, coordinateur, capteurs, mise à jour) sont testés avec la fixture `hass` de `pytest-homeassistant-custom-component`.
+- Les autres modules (config flow, options, coordinateur, capteurs, mise à jour) sont testés avec la fixture `hass` de `pytest-homeassistant`.
 - Helpers communs : `tests/common.py` (`make_entry`, `make_api`, `setup_entry`, `FakeGithubSession`…) et `tests/conftest.py` (activation de l'intégration personnalisée, fixture `mailcow_api` qui simule un serveur Mailcow en bon état).
 - Les tests sont lancés automatiquement par GitHub Actions (`.github/workflows/tests.yml`) sur **Python 3.13 et 3.14** à chaque push et pull request sur `main`/`master`.
 
@@ -18,7 +18,7 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-La configuration (`pytest.ini`) fixe `pythonpath = .`, `asyncio_mode = auto` et `testpaths = tests`. Les dépendances de test (dont `pytest-homeassistant-custom-component`) sont dans `requirements.txt`.
+La configuration (`pytest.ini`) fixe `pythonpath = .`, `asyncio_mode = auto` et `testpaths = tests`. Les dépendances de test (dont `pytest-homeassistant`) sont dans `requirements.txt`.
 
 ## Contenu des tests
 
