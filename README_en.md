@@ -4,7 +4,7 @@
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Master13011&repository=Mailcow-HA&category=integration)
 [![GitHub release](https://img.shields.io/github/v/release/Master13011/Mailcow-HA)](https://github.com/Master13011/Mailcow-HA/releases)
-![Home Assistant](https://img.shields.io/badge/Home--Assistant-2025.8+-blue?logo=home-assistant)
+![Home Assistant](https://img.shields.io/badge/Home--Assistant-2026.11.0+-blue?logo=home-assistant)
 ![Custom Component](https://img.shields.io/badge/Custom%20Component-yes-orange)
 ![GPL v3 License](https://img.shields.io/badge/License-GPL--3.0-green)
 
@@ -45,7 +45,7 @@ A Home Assistant integration that monitors your [Mailcow](https://mailcow.email/
 
 ## Installation
 
-> Requires Home Assistant **2025.8** or later.
+> Requires Home Assistant **2026.11.0** or later.
 
 The integration is available through HACS (Home Assistant Community Store).
 
