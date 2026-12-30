@@ -45,7 +45,7 @@ Intégration Home Assistant qui surveille votre serveur [Mailcow](https://mailco
 
 ## Installation
 
-> Nécessite Home Assistant **2026.11.0** ou plus récent.
+> Nécessite Home Assistant **2026.11.0** ou plus récent (Python **3.14.2+**).
 
 L'intégration est disponible dans HACS (Home Assistant Community Store).
 
@@ -320,7 +320,7 @@ Avant de créer un nouveau ticket de bug :
 
 ## Développement
 
-Compatible avec Home Assistant `2026.11+`. Les tests s'exécutent avec **pytest** et `pytest-homeassistant`, sans aucun accès réseau (voir [`tests/README.md`](./tests/README.md)), sur Python 3.14 :
+Compatible avec Home Assistant `2026.11+` (Python `3.14.2+`). Les tests s'exécutent avec **pytest** et `pytest-homeassistant`, sans aucun accès réseau (voir [`tests/README.md`](./tests/README.md)), sur Python 3.14 :
 
 ```bash
 pip install -r requirements.txt
