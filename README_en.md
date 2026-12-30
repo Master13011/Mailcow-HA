@@ -45,7 +45,7 @@ A Home Assistant integration that monitors your [Mailcow](https://mailcow.email/
 
 ## Installation
 
-> Requires Home Assistant **2026.11.0** or later.
+> Requires Home Assistant **2026.11.0** or later (Python **3.14.2+**).
 
 The integration is available through HACS (Home Assistant Community Store).
 

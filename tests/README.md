@@ -9,7 +9,10 @@ Ils sont placés dans le dossier `tests/` et s'exécutent avec **pytest**.
 - Les fonctions utilitaires (`util.py`) et les exceptions sont testées comme des fonctions pures, sans Home Assistant.
 - Les autres modules (config flow, options, coordinateur, capteurs, mise à jour) sont testés avec la fixture `hass` de `pytest-homeassistant`.
 - Helpers communs : `tests/common.py` (`make_entry`, `make_api`, `setup_entry`, `FakeGithubSession`…) et `tests/conftest.py` (activation de l'intégration personnalisée, fixture `mailcow_api` qui simule un serveur Mailcow en bon état).
-- Les tests sont lancés automatiquement par GitHub Actions (`.github/workflows/tests.yml`) sur **Python 3.13 et 3.14** à chaque push et pull request sur `main`/`master`.
+- Les tests sont lancés automatiquement par GitHub Actions (`.github/workflows/tests.yml`) sur la version stable la plus récente de **Python 3.14** à chaque push et pull request sur `main`/`master`. Home Assistant 2026.11+ nécessite Python 3.14.2+.
+- Les workflows `lint.yml` et `pre-commit.yml` vérifient Ruff, mypy, Pylint et les hooks de cohérence ; toute erreur fait échouer le CI.
+- Le workflow `release.yaml` construit et valide l'archive HACS, puis l'attache à la release publiée.
+- Le workflow `release-drafter.yml` génère un brouillon de notes de version à partir des PR et de leurs labels.
 
 ## Lancer les tests
 
